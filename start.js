@@ -2,7 +2,7 @@ const { Telegraf } = require('telegraf');
 const fs = require('fs');
 const axios = require('axios');
 
-const BOT_TOKEN = '9224478046:AAFYaMIXwR-FMGzjphvoAaJu4KuUxZ9OspY';
+const BOT_TOKEN = '9142883161:AAFx_3ordeLw8KPraS8WaBVVwWbCO4PA7oY';
 const OWNER_ID = '8920279824';
 const BOT_IMAGE_URL = 'https://files.catbox.moe/m2rc15.png';
 const START_AUDIO_URL = 'https://digital-fuchsia-pwpzoof5.edgeone.dev/';
@@ -25,12 +25,12 @@ const NO_GB_REASON = 'belum ada gb otp terdaftar, gunakan /addgbotp di group';
 const TG_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const BOOT_TIME_MS = Date.now();
 const VISIONSMS_API_KEYS = [
-process.env.VISIONSMS_API_KEY_1 || 'vs__Ow-DzsoKwn0SX1sNFu5Po15c3xgDu08mHQrPSh8zrs',
-process.env.VISIONSMS_API_KEY_2 || 'vs_sxABdOQOByfzIOxiD3SHxi44YBROP7MdMVwdpRfCs6s'
-];
+    process.env.VISIONSMS_API_KEY_1 || 'vs_hyiM7MFcGGzhWPfJsZv-7Sk37FaZboNEpkpsaoTp9A8',
+    process.env.VISIONSMS_API_KEY_2 || 'API_KEY_2'
+].filter(key => key && key !== 'API_KEY_1' && key !== 'API_KEY_2');
 
-if (VISIONSMS_API_KEYS.length !== 2) {
-    throw new Error('Harus mengisi 2 VisionSMS API Key!');
+if (VISIONSMS_API_KEYS.length === 0) {
+    throw new Error('Minimal harus mengisi 1 VisionSMS API Key!');
 }
 
 let activeVisionKeyIndex = 0;
@@ -40,6 +40,8 @@ function getVisionApiKey() {
 }
 
 setInterval(() => {
+    if (VISIONSMS_API_KEYS.length <= 1) return;
+
     activeVisionKeyIndex =
         (activeVisionKeyIndex + 1) % VISIONSMS_API_KEYS.length;
 
