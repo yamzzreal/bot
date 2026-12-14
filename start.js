@@ -52,8 +52,8 @@ setInterval(() => {
 
 let BOT_NAME = '🄱🄰🄱🅄 🄾🅃🄿 1';
 const BOT_NAMES = [
-    '🄱🄰🄱🅄 🄾🅃🄿 1',
-    '🄱🄰🄱🅄 🄾🅃🄿 2'
+    '🄱🄰🄱🅄 🄾🅃🄿',
+    ''
 ];
 
 let botNameIndex = 0;
